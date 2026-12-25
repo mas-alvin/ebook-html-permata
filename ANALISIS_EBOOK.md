@@ -1,44 +1,47 @@
 # Analisis & Revisi E-Book HTML Fundamental Untuk Pemula
 
-Dokumen ini merangkum hasil audit menyeluruh terhadap berkas awal [`BUKU AJAR HTML PERMATA.pdf`](BUKU%20AJAR%20HTML%20PERMATA.pdf) (128 halaman ekspor LibreOffice Writer) serta perancangannya ulang mengikuti standar kualitas yang sama dengan seri PERMATA (`BUKU AJAR PHP PERMATA.pdf`).
+Dokumen ini merangkum hasil audit dua tahap terhadap [`BUKU AJAR HTML PERMATA.pdf`](BUKU%20AJAR%20HTML%20PERMATA.pdf): (1) pembersihan naskah awal & penyeragaman standar tipografi PERMATA, serta (2) audit mendalam dari sudut pandang **Mentor Pemula Non-IT** dan **Senior Software Engineer** terhadap urutan Daftar Isi, gaya bahasa, serta kecukupan kedalaman materi.
 
 ---
 
-## 1. Temuan Masalah pada Berkas Awal
+## 1. Temuan Masalah Naskah Awal (Format & Akurasi)
 
-### A. Sisa Sintaks Markdown, Angka Hilang, & Kesalahan Ketik
-1. **Kebocoran Sintaks Markdown Mentah:**
-   - Bab 15 (`15.1`–`15.7`) mencetak langsung teks Markdown mentah ke PDF: heading `#### 15.6`, blok pagar kode ```` ```html ```` dan ```` ``` ````, peluru `* `, *italics* `*Project-Based Learning*`, serta puluhan tanda backtick `` ` `` di Bab 10, Bab 11, dan Bab 15.
-2. **Angka, Tahun, dan Kode Terpotong/Hilang saat Ekspor Awal:**
-   - Kata Pengantar: `"selama lebih dari tahun mengajar di kelas"` (tahun hilang).
-   - Bab 2.2 & 2.5: `"hingga lebih dari."` (`80%`), `"Internet Explorer (IE)."` (`1995`), `"Windows dan Windows."` (`95` & `98`), `"IE versi (IE6)"` (`6`), tahun lahir Firefox (`2004`) dan Chrome (`2008`), serta `animation: berkedip 1s infinite al;` (`alternate`).
-   - Bab 4.2, 4.3, 4.4, 4.7: DOCTYPE HTML 4.01 terpotong, `"hanya karakter"` (`15`), `"UTF-"` (`UTF-8`), `"dibagi menjadi peran"` (`3`), `"Document Obeject Model"` (`Object`), nomor daftar kacau (`1./2.` dan `4.`/`7.`/`11.`).
-   - Bab 5.1 & 5.2: panjang karakter `50–60` / `150–160` kosong, caption `tag <tittle>`, kode tag terpotong kutip pintar (`”`).
-   - Bab 6.3 & 13.3: kode HTML terpotong di tengah baris (`<strong>wajib</strong>` dan `<button aria-label="...">X</b`).
-   - Bab 7.3: judul bab menjanjikan *Karakter Khusus*, namun belum memiliki pembahasan HTML Entities (`&lt;`, `&copy;`, dll.).
-   - Bab 8.1 & 8.4: `profile.html` tidak konsisten dengan `profil.html`; `"Langsung Lompat ke Kontrak"` (typo dari `Kontak`).
-   - Bab 9.1 & 9.3: `"sebuat gambar"` (typo); keterangan gambar audio (`9.3`) masih tertulis `"pemutar video menggunakan tag <video>"`.
-   - Bab 10.4 & 11.3–11.4: `<input ype="week"` (typo dari `type`); kode `11.3` belum menyertakan `<tfoot>` meski gambar dan judul membahasnya; `Colspan="2"` huruf besar; komentar `12.1` dan beberapa tag `12.4` tidak ditutup; judul `13.4` salah tertulis **`Ringkasan & Latihan Bab 12`** di dalam Bab 13.
-
-### B. Kelengkapan Gambar & Desain Visual
-1. **Placeholder & Gambar Rusak:**
-   - Bab 13.3 (`aria-label`) hanya menampilkan ikon gambar rusak kecil (`14x16` px).
-   - Bab 15 (`15.3`–`15.6`) mencetak teks mentah `placeholder_image_26.png` s.d. `placeholder_image_29.png` tanpa gambar sama sekali.
-2. **Tangkapan Layar Penuh Taskbar Windows:**
-   - Banyak screenshot Bab 4–14 menangkap seluruh desktop beserta bilah tugas (*taskbar*) berisi ikon aplikasi non-materi sehingga teks hasil render HTML tampak kecil.
-3. **Tata Letak & Blok Kode:**
-   - Ukuran `BAB X` tidak seragam dengan judul bab, blok kode belum memiliki pewarnaan sintaks dan tata letak belum dilengkapi **Lampiran A–C**, **Glosarium A–Z**, dan **Indeks Topik Cepat**.
+1. **Kebocoran Sintaks Markdown Mentah & Kode/Angka Hilang:**
+   - Bab 15 (`15.1`–`15.7`) awalnya mencetak sintaks Markdown mentah ke PDF (`` ```html ``, `####`, `* `), sementara banyak angka, tahun browser, panjang karakter meta, serta penutup tag terpotong pada ekspor awal.
+2. **Placeholder, Gambar Rusak, & Screenshot Taskbar:**
+   - Bab 13.3 sempat menampilkan ikon gambar rusak, Bab 15.3–15.6 mencetak nama file placeholder mentah, dan beberapa screenshot lama menangkap taskbar Windows penuh sehingga tulisan halaman web tampak terlalu kecil.
+3. **Tipografi Bab, Definisi Kaku, & Blok Kode:**
+   - Ukuran badge `BAB X` tidak seragam dengan judul bab, definisi masih berpola seragam, blok kode belum berwarna terang tanpa *card*, serta belum tersedia Lampiran A–C, Glosarium A–Z, dan Indeks Topik Cepat.
 
 ---
 
-## 2. Perbaikan yang Telah Diterapkan
+## 2. Audit Mentor Pemula Non-IT & Senior Software Engineer
 
-1. **Definisi Berpola Mentor Bervariasi Tanpa Cetak Tebal (`def_alinea`):**
-   - Seluruh **68 subbab bernomor pada Bab 1–15** kini diawali alinea definisi luwes tanpa cetak tebal (`<b>`), tanpa pembuka kaku `"[Istilah] adalah ..."`, memakai ragam pola kalimat antar-bab dan antar-subbab (*jembatan prasyarat*, *skenario nyata*, *komparasi*, *alur kerja*, *pertanyaan pemantik*, dan *analogi tujuan*) dengan sapaan yang bervariasi (*kita*, *kamu*, *Anda*).
-2. **Blok Kode Bersih Tanpa *Card* & Pewarnaan Sintaks:**
-   - Menghapus kartu (*background* & *border*) pada `.code-block` serta menambahkan `highlight_code()` untuk mewarnai sintaks HTML, CSS, JavaScript, dan PHP secara *lossless* mengikuti palet standar terang (`#008000`, `#18147c`, `#b82020`, `#bc7800`, `#0451a5`, `#64748b`).
-3. **Pelengkapan Aset Visual, Diagram Minimalis, & Bingkai Chrome Standar:**
-   - Mempertahankan sampul asli, ilustrasi tiga pilar web, foto Tim Berners-Lee, 5 screenshot instalasi VS Code berpanah merah, panel VS Code, panduan embed YouTube, dan diagram alur POST.
-   - Menghasilkan **28 screenshot Chrome minimalis** bersih tanpa taskbar desktop (termasuk `ss_13_03_aria_button.png`, `ss_14_01_devtools.png`, dan keempat halaman portofolio `ss_15_03`–`ss_15_06`) serta diagram HTML/CSS minimalis (`#f1f5f9`).
-4. **Standarisasi PDF A5 Dua-Lintasan & Back-Matter Lengkap:**
-   - Memperbaiki seluruh typo, angka/tahun hilang, `Ringkasan & Latihan` konsisten di seluruh Bab 1–15, serta menambahkan **Lampiran A**, **Lampiran B**, **Lampiran C**, **Glosarium A–Z**, dan **Indeks Topik Cepat** dengan sinkronisasi Daftar Isi 100%.
+### A. Penataan Ulang Alur Daftar Isi (*Instructional Sequencing*)
+1. **Bab 1: Dari Sekadar Teori ke Kemenangan Pertama (`pertamaku.html`):**
+   - **Temuan:** Pembaca non-IT sebelumnya menunggu hingga Bab 4 baru melihat kode pertamanya dan langsung dihadapkan istilah teknis (`Markup`, `Tag`, `Browser`, `Server`, `Render`, `Ekstensi`) tanpa pengantar kamus sederhana.
+   - **Perbaikan:** Bab 1 kini dilengkapi **1.2 Kamus Istilah Dasar Web untuk Pemula Non-IT**, analogi *Hypertext* & *Markup* serta arsitektur **Client-Server**, dan **1.5 Praktik Cepat** membuat `pertamaku.html` plus peringatan jebakan Windows ekstensi ganda tersembunyi (`.html.txt`) lengkap tangkapan layar Chrome `ss_01_pertamaku.png`.
+2. **Tukar Posisi Bab 2 & Bab 3 (Praktik Setup Dulu Baru Sejarah):**
+   - **Temuan:** Sebelumnya **Sejarah Web & Browser War** berada di Bab 2 (bahkan sempat menyinggung `@keyframes` dan XHTML) sebelum pembaca memasang VS Code di Bab 3. Bagi pemula tanpa latar belakang IT, membahas politik peramban 1995 dan XHTML sebelum menulis HTML justru memicu kebingungan.
+   - **Perbaikan:** **BAB 2** kini membahas **Setup Ruang Kerja Modern (VS Code, `Add to PATH`, `127.0.0.1:5500` Live Server, & Emmet)**, sedangkan **BAB 3** ditempatkan setelah pembaca siap menyentuh HTML membahas **Sejarah Web, Browser War, Evolusi HTML5 Living Standard, & Uji Dukungan Fitur (`caniuse.com`)**.
+
+### B. Pendalaman Teknis & Kejelasan Penjelasan (Bab 4–15)
+1. **Bab 4 & 5 (`DOCTYPE`, DOM, `UTF-8`, `viewport`, Open Graph):**
+   - Memperjelas **Quirks Mode vs Standards Mode** pada `<!DOCTYPE html>`, koreksi teknis bahwa `UTF-8` adalah **pengodean karakter (*encoding*)**—bukan "enkripsi"—membedah arti `width=device-width, initial-scale=1.0` pada `viewport`, serta mengenalkan **Open Graph (`og:title`, `og:description`)** untuk pratinjau tautan WhatsApp/media sosial.
+2. **Bab 6 & 7 (Teks Semantik, Block vs Inline, Nested List & `<dl>`):**
+   - Melengkapi `<hr>`, `<mark>`, dan `<blockquote>`, menyajikan bukti kode + screenshot visual `Block` (`<div>`/`<p>`) vs `Inline` (`<span>`) pada `ss_06_04_block_inline.png`, menambahkan pembahasan wajib **Nested List** (aturan menempatkan sub-list di dalam `<li>`) plus **Description List (`<dl>`, `<dt>`, `<dd>`)** dengan `ss_07_nested_list.png`, serta praktik kode HTML Entities (`&nbsp;`, `&lt;`, `&copy;`).
+3. **Bab 8 & 9 (`../` Relative Path, `<figure>`, Gambar Modern):**
+   - Mengurai kebingungan klasik `href`/`src` antarfoder lewat peta direktori serta contoh masuk folder (`images/logo.png`) dan naik folder (`../index.html`), aturan praktis kapan memakai `<a>` vs `<button>`, `rel="noopener noreferrer"` pada `target="_blank"`, serta `<figure>`/`<figcaption>`, dimensi `width`/`height` pencegah lonjakan tata letak (*Layout Shift*), `loading="lazy"`, tabel perbandingan **JPG vs PNG vs WebP vs SVG**, dan `title` aksesibel pada `<iframe>`.
+4. **Bab 10 & 11 (Formulir `<label for>`, `name` vs `id` vs `value`, & `rowspan`):**
+   - Menekankan ikatan wajib `<label for="...">` dan `id` input, alasan `radio` dalam satu kelompok harus berbagi `name` yang sama namun `value` berbeda dibanding `checkbox`, rujukan atribut validasi HTML5, serta `<caption>`, `scope="col"`, dan demonstrasi kode + screenshot **`rowspan`/`colspan`** (`ss_11_04_jadwal_span.png`) yang menunjukkan mengapa baris di bawah `rowspan` harus mengurangi jumlah `<td>`.
+5. **Bab 12, 13, 14, & 15 (`<article>` vs `<section>`, WCAG POUR, DevTools Box Model, W3C Validator):**
+   - Memberikan pembedaan tajam `<article>` vs `<section>`, memperkenalkan `<time>` dan `<details>/<summary>`, melengkapi keempat pilar resmi **WCAG POUR** (*Perceivable, Operable, Understandable, Robust*), menjelaskan `aria-hidden="true"` bersama `aria-label`, memperluas Bab 14 dengan **Box Model**, simulasi layar ponsel (**Toggle Device Toolbar**), contoh kode bug *before/after*, dan hasil lolos **W3C Validator** (`ss_14_03_w3c_validator.png`), lalu menyinkronkan proyek portofolio murni HTML5 pada Bab 15 hingga **Lampiran A–C**, **Glosarium A–Z**, dan **Indeks Topik Cepat**.
+
+---
+
+## 3. Ringkasan Standar Visual & Hasil Bangun Ulang
+
+- **Definisi Alinea Bervariasi Tanpa Cetak Tebal:** Seluruh definisi (`def_alinea`) ditulis sebagai kalimat naratif hangat tanpa tag `<b>`/`<strong>` dan tanpa pola pembuka kaku `"[Istilah] adalah ..."`.
+- **Blok Kode Bersih & *Syntax Highlighting*:** Menggunakan `.code-block` tanpa kartu/*border-left* dengan palet warna terang yang seragam.
+- **Aset Visual Autentik + 33 Screenshot Chrome Minimalis:** Gabungan aset asli dokumen (`assets/original/`) dan **33 tangkapan layar Chrome bertema terang klasik** (`assets/screenshots/`) serta diagram `.diagram-card` minimalis.
+- **Hasil Kompilasi Akhir:** **107 halaman A5** (`420 x 594.96 pts`), ukuran badge `BAB X` dan judul bab seragam (`15.5pt`), halaman penutup terisi penuh secara proporsional tanpa *orphan page*, serta **Daftar Isi tersinkronisasi 100%** dengan penomoran halaman aktual.

@@ -347,8 +347,9 @@ def latihan_bab(num: int, items: list[str], mini_project: str = "") -> str:
         if mini_project
         else ""
     )
-    return f"""<h3 class="exercise-heading" id="{toc_id}" data-toc="{toc_id}">Latihan &amp; Mini Project</h3>
+    return f"""<div style="break-inside: avoid;">
+<h3 class="exercise-heading" id="{toc_id}" data-toc="{toc_id}">Latihan &amp; Mini Project</h3>
 <ol>
 {lis}
 </ol>
-{mp_html}"""
+{mp_html}</div>\n"""

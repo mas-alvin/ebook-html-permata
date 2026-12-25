@@ -638,6 +638,75 @@ def main():
         )
     ))
 
+    # 29. Bab 1.6/1.7: Halaman pertama pertamaku.html (Dopamine Hit Bab 1)
+    specs.append((
+        "ss_01_pertamaku.png", 820, 225,
+        browser_frame(
+            "file:///C:/belajar-web/pertamaku.html", "Web Pertamaku",
+            "<h1>Halo Dunia! Ini Web Pertamaku</h1><p>Ternyata membuat halaman web itu seru dan mudah dipahami.</p>"
+        )
+    ))
+
+    # 30. Bab 6.4: Block vs Inline dengan warna latar bantu visual
+    specs.append((
+        "ss_06_04_block_inline.png", 820, 235,
+        browser_frame(
+            "http://127.0.0.1:5500/block_inline.html", "Block vs Inline",
+            """<div style='background:#dbeafe;padding:6px 10px;margin-bottom:8px;border:1px solid #93c5fd'>Judul Blok (&lt;h2&gt;): memakan seluruh lebar baris dari kiri ke kanan.</div>
+               <p style='margin-bottom:8px;background:#e0f2fe;padding:5px 10px;border:1px solid #7dd3fc'>Paragraf Blok (&lt;p&gt;): selalu turun memulai baris baru.</p>
+               <div>Teks biasa dengan <span style='background:#dcfce7;border:1px solid #86efac;padding:2px 6px'>elemen inline (&lt;span&gt;)</span> dan <strong style='background:#fef3c7;border:1px solid #fcd34d;padding:2px 6px'>&lt;strong&gt;</strong> tetap sejajar di baris yang sama!</div>"""
+        )
+    ))
+
+    # 31. Bab 7.2: Nested List (List Bersarang)
+    specs.append((
+        "ss_07_nested_list.png", 820, 265,
+        browser_frame(
+            "http://127.0.0.1:5500/nested_list.html", "Nested List HTML",
+            """<h3>Kurikulum Belajar Web:</h3>
+               <ul style='margin:6px 0 0 0'>
+                 <li>Fondasi Tampilan
+                   <ul><li>HTML5 Struktur Halaman</li><li>CSS Tata Letak &amp; Warna</li></ul>
+                 </li>
+                 <li>Logika &amp; Server
+                   <ul><li>JavaScript Interaktif</li><li>PHP &amp; Database MySQL</li></ul>
+                 </li>
+               </ul>"""
+        )
+    ))
+
+    # 32. Bab 11.4: Tabel Jadwal dengan colspan dan rowspan
+    specs.append((
+        "ss_11_04_jadwal_span.png", 820, 290,
+        browser_frame(
+            "http://127.0.0.1:5500/jadwal.html", "Jadwal Colspan & Rowspan",
+            """<h3 style='margin-bottom:8px'>Jadwal Piket &amp; Belajar Lab</h3>
+               <table border='1' cellpadding='6' cellspacing='2' style='border-collapse:separate;border:1px solid #333;font-size:14.5px'>
+                 <tr><th>Waktu</th><th>Senin</th><th>Selasa</th><th>Rabu</th></tr>
+                 <tr><td>08.00 - 09.30</td><td rowspan='2' style='background:#f0fdf4;text-align:center'>Praktik HTML<br>(2 Sesi)</td><td>Matematika</td><td>Bahasa Inggris</td></tr>
+                 <tr><td>09.30 - 11.00</td><td>Basis Data</td><td>Desain UI</td></tr>
+                 <tr><td>11.00 - 11.30</td><td colspan='3' style='text-align:center;background:#fffbeb;font-weight:700'>ISTIRAHAT BERSAMA (3 Kolom Digabung)</td></tr>
+               </table>"""
+        )
+    ))
+
+    # 33. Bab 14.3: W3C Nu Html Checker Valid
+    specs.append((
+        "ss_14_03_w3c_validator.png", 820, 260,
+        browser_frame(
+            "https://validator.w3.org/nu/", "Nu Html Checker - W3C",
+            """<div style='font-family:Noto Sans,sans-serif;font-size:13.5px'>
+                 <div style='font-weight:700;color:#2f4f8a;font-size:16px;margin-bottom:8px'>Nu Html Checker</div>
+                 <div style='background:#f8fafc;border:1px solid #cbd5e1;padding:8px 12px;border-radius:4px;margin-bottom:10px;font-size:12.5px;color:#475569'>
+                   Showing results for direct input &mdash; Checking mode: <b>HTML5</b>
+                 </div>
+                 <div style='background:#dff0d8;border:1px solid #b2dba1;color:#2b542c;padding:10px 14px;border-radius:4px;font-weight:600'>
+                   &#10004; Document checking completed. No errors or warnings to show.
+                 </div>
+               </div>"""
+        )
+    ))
+
     for fname, w, h, html_doc in specs:
         out = os.path.join(OUT_DIR, fname)
         render_html_to_png(html_doc, out, width=w, height=h)
