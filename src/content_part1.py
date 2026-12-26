@@ -312,10 +312,11 @@ def build_bab_1_to_5() -> str:
     parts.append("<p>Ikuti langkah super singkat berikut di komputermu (cukup memakai Notepad atau text editor apa saja dulu—di Bab 2 nanti kita beralih ke editor profesional VS Code):</p>")
     parts.append("""<ol>
       <li>Buat folder baru bernama <code>belajar-web</code> di drive <code>C:\\</code> atau folder <i>Documents</i> agar seluruh latihanmu terkumpul rapi di satu tempat.</li>
-      <li><b>Penting untuk pengguna Windows:</b> Pastikan ekstensi file tampil! Di File Explorer Windows 10/11, klik menu <b>View &rarr; Show &rarr; File name extensions</b> agar Windows tidak diam-diam menyimpan berkasmu menjadi <code>pertamaku.html.txt</code>.</li>
+      <li><b>Penting untuk pengguna Windows:</b> Pastikan ekstensi file tampil! Di File Explorer Windows 10/11, klik menu <b>View</b> (panah 1) &rarr; <b>Show</b> (panah 2) &rarr; centang <b>File name extensions</b> (panah 3) agar Windows tidak diam-diam menyimpan berkasmu menjadi <code>pertamaku.html.txt</code>.</li>
       <li>Buka aplikasi <b>Notepad</b>, ketik kode di bawah ini persis huruf per huruf, lalu simpan di folder <code>belajar-web</code> dengan nama <code>pertamaku.html</code> (pada kotak <i>Save as type</i>, pilih <b>All Files (*.*)</b>!).</li>
       <li>Klik ganda file <code>pertamaku.html</code> tersebut, maka browser otomatis terbuka menampilkan halaman web pertamamu!</li>
     </ol>""")
+    parts.append(orig_fig("ss_setup_html_01_win_ext.png", "Screenshot Windows Explorer: Klik View (1) -> arahkan ke Show (2) -> aktifkan centang File name extensions (3) supaya ekstensi .html tampak.", from_screenshots=True, max_h="52mm"))
     parts.append(code_box(
         "HTML: Kode halaman web pertamamu (pertamaku.html)",
         '<h1>Halo Dunia! Ini Web Pertamaku</h1>\n<p>Ternyata membuat halaman web itu seru dan mudah dipahami.</p>'
@@ -385,11 +386,11 @@ def build_bab_1_to_5() -> str:
       <li>Pada layar <b>Select Additional Tasks</b>, pastikan kamu mencentang opsi tambahan di bawah bagian <i>Other</i>—terutama <b>Add "Open with Code" action</b> (memudahkan membuka folder proyek lewat klik kanan Windows Explorer) dan <b>Add to PATH</b> (mendaftarkan perintah VS Code ke sistem komputer supaya nanti bisa dipanggil dari terminal). Klik <b>Next</b>.</li>
       <li>Terakhir klik tombol <b>Install</b> dan tunggu beberapa detik hingga pemasangan selesai, lalu klik <b>Finish</b>.</li>
     </ol>""")
-    parts.append(orig_fig("vscode_step1_web.png", "Screenshot: Halaman resmi code.visualstudio.com dengan tombol Download for Windows.", max_h="50mm"))
-    parts.append(orig_fig("vscode_step2_open.png", "Screenshot: Mengklik kanan berkas installer di folder Downloads lalu memilih Open.", max_h="42mm"))
-    parts.append(orig_fig("vscode_step3_license.png", "Screenshot: Menyetujui License Agreement lalu klik Next pada jendela instalasi.", max_h="52mm"))
-    parts.append(orig_fig("vscode_step4_tasks.png", "Screenshot: Mencentang opsi Open with Code dan Add to PATH sebelum melanjutkan instalasi.", max_h="52mm"))
-    parts.append(orig_fig("vscode_step5_install.png", "Screenshot: Menekan tombol Install pada tahap akhir pemasangan VS Code.", max_h="50mm"))
+    parts.append(orig_fig("ss_setup_html_02_vscode_web.png", "Screenshot Browser: Halaman resmi code.visualstudio.com/download dengan panah merah ke tombol unduh Windows x64 (1).", from_screenshots=True, max_h="56mm"))
+    parts.append(orig_fig("vscode_step2_open.png", "Screenshot Windows Explorer: Mengklik kanan berkas installer di folder Downloads lalu memilih Open.", max_h="44mm"))
+    parts.append(orig_fig("vscode_step3_license.png", "Screenshot Wizard VS Code: Menyetujui License Agreement lalu klik Next pada jendela instalasi.", max_h="52mm"))
+    parts.append(orig_fig("vscode_step4_tasks.png", "Screenshot Wizard VS Code: Mencentang opsi Open with Code dan Add to PATH sebelum melanjutkan instalasi.", max_h="52mm"))
+    parts.append(orig_fig("vscode_step5_install.png", "Screenshot Wizard VS Code: Menekan tombol Install pada tahap akhir pemasangan.", max_h="50mm"))
 
     parts.append(sec("sec-2-3", "2.3 Memasang Extension Wajib: Live Server, Prettier &amp; Lainnya"))
     parts.append(def_alinea([
@@ -402,9 +403,9 @@ def build_bab_1_to_5() -> str:
       <li>Ketik <code>Live Server</code> di kotak pencarian, pastikan memilih karya <b>Ritwick Dey</b>, lalu klik tombol biru <b>Install</b>.</li>
       <li>Ulangi pencarian untuk memasang <b>Prettier - Code formatter</b>, <b>Auto Rename Tag</b> (mengubah tag pembuka otomatis ikut mengubah tag penutupnya), dan <b>Material Icon Theme</b> (ikon warna-warni tiap jenis file).</li>
     </ol>""")
-    parts.append(orig_fig("vscode_explorer.png", "Screenshot: Panel Explorer di VS Code menampilkan struktur folder dan file proyekmu.", max_h="44mm"))
-    parts.append(orig_fig("vscode_ext_panel.png", "Screenshot: Panel Extensions di sisi kiri VS Code tempat mencari plugin bantu.", max_h="48mm"))
-    parts.append(orig_fig("vscode_liveserver.png", "Screenshot: Halaman ekstensi Live Server buatan Ritwick Dey siap dipasang lewat tombol Install.", max_h="46mm"))
+    parts.append(orig_fig("vscode_explorer.png", "Screenshot VS Code: Panel Explorer menampilkan struktur folder dan file proyekmu.", max_h="44mm"))
+    parts.append(orig_fig("ss_setup_html_03_liveserver.png", "Screenshot VS Code Extensions: Klik ikon Extensions (1), ketik Live Server (2), lalu klik Install (3).", from_screenshots=True, max_h="52mm"))
+    parts.append(orig_fig("ss_setup_html_04_golive.png", "Screenshot VS Code: Klik tombol Go Live di pojok kanan bawah (panah 1) untuk membuka pratinjau langsung di browser.", from_screenshots=True, max_h="50mm"))
     parts.append(callout("tip", "Mengenal Alamat Aneh 127.0.0.1:5500 saat Klik Go Live!", "Begitu kamu mengeklik tombol <b>Go Live</b> di pojok kanan bawah VS Code, browser terbuka pada alamat <code>http://127.0.0.1:5500/index.html</code>. Jangan bingung: angka <code>127.0.0.1</code> adalah alamat rumah komputermu sendiri (sama artinya dengan <code>localhost</code>), sedangkan <code>:5500</code> adalah nomor pintu (<i>port</i>) jalur komunikasi yang dibuka sementara oleh Live Server! Setiap kamu menekan <code>Ctrl+S</code>, halaman di browser otomatis berubah seketika."))
 
     parts.append(sec("sec-2-4", "2.4 Produktivitas Kilat dengan Shortcut Emmet"))

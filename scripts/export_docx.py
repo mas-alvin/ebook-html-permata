@@ -214,7 +214,7 @@ def _walk_nodes(doc: Document, container):
                 p_e.paragraph_format.space_before = Pt(36)
                 r = p_e.add_run(_clean_text(ed[0].text_content()))
                 r.bold = True
-                r.font.size = Pt(9.5)
+                r.font.size = Pt(10)
             if cr:
                 p_c = doc.add_paragraph()
                 p_c.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -277,7 +277,8 @@ def _walk_nodes(doc: Document, container):
             p.paragraph_format.space_after = Pt(8)
             r = p.add_run(_clean_text(el.text_content()))
             r.bold = True
-            r.font.size = Pt(13)
+            r.font.name = "Liberation Sans"
+            r.font.size = Pt(14)
             r.font.color.rgb = RGBColor(0x0F, 0x17, 0x2A)
             continue
 
@@ -288,8 +289,9 @@ def _walk_nodes(doc: Document, container):
             h.paragraph_format.keep_with_next = True
             r = h.add_run(_clean_text(el.text_content()))
             r.bold = True
-            r.font.size = Pt(11.5)
-            r.font.color.rgb = RGBColor(0x0F, 0x3A, 0x60)
+            r.font.name = "Liberation Serif"
+            r.font.size = Pt(11.4)
+            r.font.color.rgb = RGBColor(0x0F, 0x17, 0x2A)
             continue
 
         if tag == "h3":
@@ -297,10 +299,12 @@ def _walk_nodes(doc: Document, container):
             h.paragraph_format.space_before = Pt(7)
             h.paragraph_format.space_after = Pt(2.5)
             h.paragraph_format.keep_with_next = True
+            is_sum = ("summary-heading" in cls_list or "exercise-heading" in cls_list)
             r = h.add_run(_clean_text(el.text_content()))
             r.bold = True
-            r.font.size = Pt(10.2)
-            r.font.color.rgb = RGBColor(0x0F, 0x17, 0x2A)
+            r.font.name = "Liberation Serif" if is_sum else "Liberation Sans"
+            r.font.size = Pt(11 if is_sum else 9.8)
+            r.font.color.rgb = RGBColor(0x0F, 0x17, 0x2A) if is_sum else RGBColor(0x0F, 0x4C, 0x6C)
             continue
 
         if tag == "p":
@@ -342,19 +346,30 @@ def _walk_nodes(doc: Document, container):
             _set_cell_borders(cell, bdr_hex, sz="6")
             _set_cell_margins(cell, top=90, bottom=90, left=140, right=140)
             ct = el.xpath('.//*[contains(@class,"callout-title")]')
-            cp = el.xpath("./p")
             p0 = cell.paragraphs[0]
             p0.paragraph_format.space_after = Pt(2)
             if ct:
                 r = p0.add_run(_clean_text(ct[0].text_content()))
                 r.bold = True
-                r.font.size = Pt(9)
+                r.font.size = Pt(8.9)
                 r.font.color.rgb = title_col
-            if cp:
-                p1 = cell.add_paragraph()
-                p1.paragraph_format.space_after = Pt(0)
-                p1.paragraph_format.line_spacing = 1.28
-                _append_inline_runs(p1, cp[0])
+            for c_el in el.xpath("./p|./ul|./ol"):
+                ctag = c_el.tag.lower()
+                if ctag == "p":
+                    p1 = cell.add_paragraph()
+                    p1.paragraph_format.space_after = Pt(1.5)
+                    p1.paragraph_format.line_spacing = 1.28
+                    _append_inline_runs(p1, c_el)
+                else:
+                    for li_i, li in enumerate(c_el.xpath("./li"), 1):
+                        p1 = cell.add_paragraph()
+                        p1.paragraph_format.left_indent = Mm(4)
+                        p1.paragraph_format.first_line_indent = Mm(-3)
+                        p1.paragraph_format.space_after = Pt(1.5)
+                        p1.paragraph_format.line_spacing = 1.25
+                        rp = p1.add_run(f"{li_i}. " if ctag == "ol" else "• ")
+                        rp.bold = True
+                        _append_inline_runs(p1, li)
             sp = doc.add_paragraph()
             sp.paragraph_format.space_before = Pt(0)
             sp.paragraph_format.space_after = Pt(3)
@@ -502,7 +517,7 @@ def _walk_nodes(doc: Document, container):
             r = p.add_run(_clean_text(el.text_content()))
             r.bold = True
             r.font.name = "Liberation Sans"
-            r.font.size = Pt(20)
+            r.font.size = Pt(17)
             r.font.color.rgb = RGBColor(0x0F, 0x3A, 0x60)
             _add_p_bottom_border(p, "CBD5E1", "8")
             continue
@@ -538,7 +553,7 @@ def export_docx(html_file: str, out_docx: str, footer_title: str):
     doc = Document()
     normal = doc.styles["Normal"]
     normal.font.name = "Liberation Serif"
-    normal.font.size = Pt(9.5)
+    normal.font.size = Pt(9.6)
     normal.font.color.rgb = RGBColor(0x11, 0x18, 0x27)
 
     # Section 1: Cover page full bleed
