@@ -7,6 +7,7 @@ from helpers import (
     code_box,
     def_alinea,
     diag_fig,
+    glossary_az,
     latihan_bab,
     ringkasan_bab,
     sec,
@@ -450,7 +451,7 @@ def build_bab_11_to_end() -> str:
     # ==================== GLOSARIUM & INDEKS ====================
     parts.append("""
 <div class="page-break" id="glosarium">
-  <h1 class="section-heading-center">GLOSARIUM &amp; INDEKS</h1>
+  <h1 class="section-heading-center">GLOSARIUM A&ndash;Z &amp; INDEKS</h1>
   <p>Daftar istilah penting pengembang web dan HTML yang muncul sepanjang buku, disusun secara alfabetis:</p>
 """)
     glossary = [
@@ -466,21 +467,25 @@ def build_bab_11_to_end() -> str:
         ("Emmet", "Fitur pintasan bawaan di editor seperti VS Code untuk mengembangkan singkatan pendek (<code>!</code>, <code>ul&gt;li*3</code>) menjadi HTML lengkap."),
         ("Favicon", "Ikon mini penanda identitas website pada bilah tab browser dan daftar markah buku."),
         ("Form HTML", "Wadah <code>&lt;form&gt;</code> pengumpul masukan pengguna dengan pengatur tujuan <code>action</code> dan jalur pengiriman <code>method</code> (<code>GET</code>/<code>POST</code>)."),
+        ("GET &amp; POST", "Dua metode pengiriman data form HTML: <code>GET</code> menempelkan kata kunci ke URL untuk pencarian, sedangkan <code>POST</code> membungkus data sensitif di dalam badan paket HTTP."),
         ("HTML (Hypertext Markup Language)", "Bahasa penanda standar pembentuk kerangka semantik halaman web."),
         ("HTML Entities", "Kode entitas berawalan <code>&amp;</code> dan berakhiran <code>;</code> (seperti <code>&amp;lt;</code>, <code>&amp;copy;</code>, <code>&amp;nbsp;</code>) untuk mencetak karakter khusus secara aman."),
         ("Inline Element", "Elemen yang mengalir di baris yang sama dan hanya mengambil ruang selebar isinya (seperti <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;span&gt;</code>)."),
         ("Living Standard", "Model standar HTML5 modern oleh WHATWG yang terus diperbarui berkelanjutan tanpa dibekukan pada nomor versi kaku."),
+        ("Meta Tag", "Tag informasi balik layar di dalam <code>&lt;head&gt;</code> untuk mengatur pengodean karakter UTF-8, deskripsi SEO Google, hingga ukuran layar viewport ponsel."),
         ("Nested List", "Daftar bersarang berupa penempatan sub-daftar <code>&lt;ul&gt;</code>/<code>&lt;ol&gt;</code> di dalam elemen induk <code>&lt;li&gt;</code>."),
         ("POUR (Prinsip WCAG)", "Empat pilar standar aksesibilitas web internasional: <i>Perceivable</i>, <i>Operable</i>, <i>Understandable</i>, dan <i>Robust</i>."),
+        ("Quirks Mode", "Mode kecocokan browser kuno yang memicu tampilan berantakan apabila file HTML lupa menyertakan deklarasi <code>&lt;!DOCTYPE html&gt;</code>."),
         ("Relative Path", "Alamat tautan berbasis lokasi folder file aktif (misal <code>profil.html</code>, <code>images/foto.webp</code>, atau <code>../index.html</code>)."),
         ("Semantic HTML", "Penulisan tag HTML bermakna peran jelas (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code>) bagi SEO dan disabilitas."),
         ("SEO (Search Engine Optimization)", "Praktik menata kode dan metadata (seperti <code>&lt;title&gt;</code> dan tag semantik) agar halaman mudah ditemukan di mesin pencari Google."),
+        ("Tag &amp; Void Element", "Penanda kurung siku <code>&lt;...&gt;</code> pemberi perintah pada browser; sebagian elemen seperti <code>&lt;img&gt;</code>, <code>&lt;br&gt;</code>, dan <code>&lt;hr&gt;</code> berdiri tunggal (void) tanpa tag penutup."),
+        ("URL (Uniform Resource Locator)", "Alamat unik sumber daya di internet yang diketik pada bilah alamat browser, misalnya <code>https://permata.ac.id/profil.html</code>."),
         ("UTF-8", "Standar pengodean karakter universal agar teks internasional, aksara daerah, dan emoji tampil akurat tanpa rusak."),
         ("Viewport", "Area pandang layar perangkat yang diatur lewat tag meta agar tampilan web di ponsel proporsional dan tidak mengecil."),
         ("WCAG", "Pedoman standar aksesibilitas internasional oleh W3C agar website dapat diakses nyaman oleh pengguna penyandang disabilitas."),
     ]
-    for term, desc in glossary:
-        parts.append(f'<div class="glossary-entry"><b>{term}:</b> {desc}</div>')
+    parts.append(glossary_az(glossary))
 
     parts.append('<h2>Indeks Topik Cepat</h2>')
     parts.append("""<div class="index-topics">

@@ -7,6 +7,7 @@ from helpers import (
     code_box,
     def_alinea,
     diag_fig,
+    illus_fig,
     latihan_bab,
     orig_fig,
     ringkasan_bab,
@@ -166,7 +167,7 @@ def build_front_matter(toc_pages: dict[str, str] | None = None) -> str:
         toc_row("lampiran-a", "LAMPIRAN A: REFERENSI CEPAT TAG &amp; ATRIBUT HTML5", True),
         toc_row("lampiran-b", "LAMPIRAN B: PEMECAHAN MASALAH &amp; ERROR UMUM HTML", True),
         toc_row("lampiran-c", "LAMPIRAN C: SHORTCUT VS CODE, EMMET &amp; REFERENSI RESMI", True),
-        toc_row("glosarium", "GLOSARIUM &amp; INDEKS TOPIK CEPAT", True),
+        toc_row("glosarium", "GLOSARIUM A&ndash;Z &amp; INDEKS TOPIK CEPAT", True),
     ])
 
     return f"""
@@ -274,6 +275,7 @@ def build_bab_1_to_5() -> str:
     parts.append(def_alinea([
         "Setiap kali kamu mengetik alamat web lalu menekan tombol Enter, terjadi percakapan tiga tahap dalam hitungan kedipan mata antara browser di laptopmu dan komputer server di internet. Browser lebih dulu mengirim permintaan (<i>request</i>), server mencari file yang diminta lalu mengirim balik jawabannya (<i>response</i>), barulah browser membaca kode HTML dari baris paling atas hingga bawah (<i>parsing</i> dan <i>rendering</i>) menjadi halaman visual yang rapi.",
     ]))
+    parts.append(illus_fig("ai_html_client_server.jpg", "Ilustrasi: Analogi percakapan Request dan Response antara Browser (Client) dan Web Server (Pelayan).", max_h="54mm"))
     parts.append("<p><b>Analogi Membangun Rumah Impian:</b> Halaman web modern berdiri di atas kerja sama tiga teknologi yang tugasnya jelas terpisah:</p>")
     parts.append("""<ul>
       <li><b>1. HTML (Pondasi &amp; Dinding Beton):</b> Menentukan kerangka kasar dan letak ruang—di mana judul, paragraf, foto, atau tombol berada. Tanpa HTML, rumah tidak punya bentuk.</li>
@@ -561,22 +563,7 @@ def build_bab_1_to_5() -> str:
         "HTML: Contoh struktur pohon sederhana di dalam &lt;main&gt;",
         '<main>\n    <h1>Tugas yang sudah dipelajari</h1>\n    <ul>\n        <li>Belajar HTML</li>\n        <li>Belajar CSS</li>\n    </ul>\n</main>'
     ))
-    parts.append(diag_fig(
-        "SILSILAH POHON KELUARGA DOM",
-        """<div class="diag-box slate">
-          <div class="diag-box-title">Parent Teratas: <code>&lt;main&gt;</code></div>
-          <div class="diag-grid-2" style="margin-top:5pt">
-            <div class="diag-box"><code>&lt;h1&gt;</code> (Child dari main, Sibling ul)</div>
-            <div class="diag-box green"><code>&lt;ul&gt;</code> (Child dari main)<br>
-              <div class="diag-grid-2" style="margin-top:4pt">
-                <div class="diag-box amber"><code>&lt;li&gt;</code> HTML</div>
-                <div class="diag-box amber"><code>&lt;li&gt;</code> CSS</div>
-              </div>
-            </div>
-          </div>
-        </div>""",
-        "Gambar: Diagram silsilah pohon DOM memperlihatkan hubungan Parent (&lt;main&gt;/&lt;ul&gt;), Child (&lt;li&gt;), dan Sibling."
-    ))
+    parts.append(illus_fig("ai_html_dom_pohon.jpg", "Ilustrasi: Pohon elemen DOM HTML menunjukkan hubungan induk (&lt;html&gt;, &lt;body&gt;), anak, dan saudara kandung.", max_h="62mm"))
 
     parts.append(sec("sec-4-5", "4.5 Kesalahan Umum &amp; Best Practice Penulisan Kode"))
     parts.append(def_alinea([

@@ -176,7 +176,7 @@
 <li class="toc-item toc-major"><a href="#lampiran-a"><span class="toc-label">LAMPIRAN A: REFERENSI CEPAT TAG &amp; ATRIBUT HTML5</span><span class="toc-dots"></span><span class="toc-page">103</span></a></li>
 <li class="toc-item toc-major"><a href="#lampiran-b"><span class="toc-label">LAMPIRAN B: PEMECAHAN MASALAH &amp; ERROR UMUM HTML</span><span class="toc-dots"></span><span class="toc-page">104</span></a></li>
 <li class="toc-item toc-major"><a href="#lampiran-c"><span class="toc-label">LAMPIRAN C: SHORTCUT VS CODE, EMMET &amp; REFERENSI RESMI</span><span class="toc-dots"></span><span class="toc-page">105</span></a></li>
-<li class="toc-item toc-major"><a href="#glosarium"><span class="toc-label">GLOSARIUM &amp; INDEKS TOPIK CEPAT</span><span class="toc-dots"></span><span class="toc-page">106</span></a></li>
+<li class="toc-item toc-major"><a href="#glosarium"><span class="toc-label">GLOSARIUM A&ndash;Z &amp; INDEKS TOPIK CEPAT</span><span class="toc-dots"></span><span class="toc-page">106</span></a></li>
   </ul>
 </div>
 
@@ -215,6 +215,11 @@
 <h2 id="sec-1-3" data-toc="sec-1-3">1.3 Cara Kerja Web &amp; Tiga Pilar: HTML, CSS, JavaScript</h2>
 
 <p class="def-alinea">Setiap kali kamu mengetik alamat web lalu menekan tombol Enter, terjadi percakapan tiga tahap dalam hitungan kedipan mata antara browser di laptopmu dan komputer server di internet. Browser lebih dulu mengirim permintaan (<i>request</i>), server mencari file yang diminta lalu mengirim balik jawabannya (<i>response</i>), barulah browser membaca kode HTML dari baris paling atas hingga bawah (<i>parsing</i> dan <i>rendering</i>) menjadi halaman visual yang rapi.</p>
+
+<div class="figure-block">
+  <img class="illus-img" src="../assets/illustrations/ai_html_client_server.jpg" alt="Ilustrasi: Analogi percakapan Request dan Response antara Browser (Client) dan Web Server (Pelayan)." style="max-height:54mm">
+  <div class="figure-caption">Ilustrasi: Analogi percakapan Request dan Response antara Browser (Client) dan Web Server (Pelayan).</div>
+</div>
 
 <p><b>Analogi Membangun Rumah Impian:</b> Halaman web modern berdiri di atas kerja sama tiga teknologi yang tugasnya jelas terpisah:</p>
 <ul>
@@ -633,24 +638,8 @@
 </div>
 
 <div class="figure-block">
-  <div class="diagram-card">
-    <div class="diagram-hdr">SILSILAH POHON KELUARGA DOM</div>
-    <div class="diagram-body">
-      <div class="diag-box slate">
-          <div class="diag-box-title">Parent Teratas: <code>&lt;main&gt;</code></div>
-          <div class="diag-grid-2" style="margin-top:5pt">
-            <div class="diag-box"><code>&lt;h1&gt;</code> (Child dari main, Sibling ul)</div>
-            <div class="diag-box green"><code>&lt;ul&gt;</code> (Child dari main)<br>
-              <div class="diag-grid-2" style="margin-top:4pt">
-                <div class="diag-box amber"><code>&lt;li&gt;</code> HTML</div>
-                <div class="diag-box amber"><code>&lt;li&gt;</code> CSS</div>
-              </div>
-            </div>
-          </div>
-        </div>
-    </div>
-  </div>
-  <div class="figure-caption">Gambar: Diagram silsilah pohon DOM memperlihatkan hubungan Parent (&lt;main&gt;/&lt;ul&gt;), Child (&lt;li&gt;), dan Sibling.</div>
+  <img class="illus-img" src="../assets/illustrations/ai_html_dom_pohon.jpg" alt="Ilustrasi: Pohon elemen DOM HTML menunjukkan hubungan induk (&amp;lt;html&amp;gt;, &amp;lt;body&amp;gt;), anak, dan saudara kandung." style="max-height:62mm">
+  <div class="figure-caption">Ilustrasi: Pohon elemen DOM HTML menunjukkan hubungan induk (&lt;html&gt;, &lt;body&gt;), anak, dan saudara kandung.</div>
 </div>
 
 <h2 id="sec-4-5" data-toc="sec-4-5">4.5 Kesalahan Umum &amp; Best Practice Penulisan Kode</h2>
@@ -2289,33 +2278,99 @@ function haloPermata() {
 
 
 <div class="page-break" id="glosarium">
-  <h1 class="section-heading-center">GLOSARIUM &amp; INDEKS</h1>
+  <h1 class="section-heading-center">GLOSARIUM A&ndash;Z &amp; INDEKS</h1>
   <p>Daftar istilah penting pengembang web dan HTML yang muncul sepanjang buku, disusun secara alfabetis:</p>
 
-<div class="glossary-entry"><b>Absolute Path:</b> Alamat tautan lengkap beserta protokolnya (misalnya <code>https://permatauimadura.com</code>) untuk merujuk ke situs eksternal.</div>
-<div class="glossary-entry"><b>ARIA (Accessible Rich Internet Applications):</b> Atribut bantu aksesibilitas seperti <code>aria-label</code> dan <code>aria-hidden</code> agar tombol ikon dipahami oleh pembaca layar.</div>
-<div class="glossary-entry"><b>Atribut:</b> Informasi konfigurasi tambahan berpasangan <code>nama="nilai"</code> yang ditulis di dalam tag pembuka HTML.</div>
-<div class="glossary-entry"><b>Block Element:</b> Elemen yang selalu memulai baris baru dan mengambil lebar penuh kontainernya (seperti <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;div&gt;</code>).</div>
-<div class="glossary-entry"><b>Box Model:</b> Konsep empat lapisan kotak elemen di browser (<i>Content &rarr; Padding &rarr; Border &rarr; Margin</i>) yang dapat diamati lewat DevTools.</div>
-<div class="glossary-entry"><b>Client &amp; Server:</b> Client adalah browser pengguna yang meminta halaman web (<i>request</i>), sedangkan Server adalah komputer penyimpan file yang mengirim jawaban (<i>response</i>).</div>
-<div class="glossary-entry"><b>DOCTYPE (Document Type Declaration):</b> Deklarasi <code>&lt;!DOCTYPE html&gt;</code> di baris pertama untuk mengaktifkan Standards Mode HTML5 dan mencegah Quirks Mode.</div>
-<div class="glossary-entry"><b>DOM (Document Object Model):</b> Representasi pohon hierarki hubungan antarelemen HTML di memori browser (<i>Parent</i>, <i>Child</i>, dan <i>Sibling</i>).</div>
-<div class="glossary-entry"><b>Elemen HTML:</b> Kesatuan utuh yang mencakup tag pembuka, atribut, isi konten, hingga tag penutup (seperti <code>&lt;p class="a"&gt;Teks&lt;/p&gt;</code>).</div>
-<div class="glossary-entry"><b>Emmet:</b> Fitur pintasan bawaan di editor seperti VS Code untuk mengembangkan singkatan pendek (<code>!</code>, <code>ul&gt;li*3</code>) menjadi HTML lengkap.</div>
-<div class="glossary-entry"><b>Favicon:</b> Ikon mini penanda identitas website pada bilah tab browser dan daftar markah buku.</div>
-<div class="glossary-entry"><b>Form HTML:</b> Wadah <code>&lt;form&gt;</code> pengumpul masukan pengguna dengan pengatur tujuan <code>action</code> dan jalur pengiriman <code>method</code> (<code>GET</code>/<code>POST</code>).</div>
-<div class="glossary-entry"><b>HTML (Hypertext Markup Language):</b> Bahasa penanda standar pembentuk kerangka semantik halaman web.</div>
-<div class="glossary-entry"><b>HTML Entities:</b> Kode entitas berawalan <code>&amp;</code> dan berakhiran <code>;</code> (seperti <code>&amp;lt;</code>, <code>&amp;copy;</code>, <code>&amp;nbsp;</code>) untuk mencetak karakter khusus secara aman.</div>
-<div class="glossary-entry"><b>Inline Element:</b> Elemen yang mengalir di baris yang sama dan hanya mengambil ruang selebar isinya (seperti <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;span&gt;</code>).</div>
-<div class="glossary-entry"><b>Living Standard:</b> Model standar HTML5 modern oleh WHATWG yang terus diperbarui berkelanjutan tanpa dibekukan pada nomor versi kaku.</div>
-<div class="glossary-entry"><b>Nested List:</b> Daftar bersarang berupa penempatan sub-daftar <code>&lt;ul&gt;</code>/<code>&lt;ol&gt;</code> di dalam elemen induk <code>&lt;li&gt;</code>.</div>
-<div class="glossary-entry"><b>POUR (Prinsip WCAG):</b> Empat pilar standar aksesibilitas web internasional: <i>Perceivable</i>, <i>Operable</i>, <i>Understandable</i>, dan <i>Robust</i>.</div>
-<div class="glossary-entry"><b>Relative Path:</b> Alamat tautan berbasis lokasi folder file aktif (misal <code>profil.html</code>, <code>images/foto.webp</code>, atau <code>../index.html</code>).</div>
-<div class="glossary-entry"><b>Semantic HTML:</b> Penulisan tag HTML bermakna peran jelas (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code>) bagi SEO dan disabilitas.</div>
-<div class="glossary-entry"><b>SEO (Search Engine Optimization):</b> Praktik menata kode dan metadata (seperti <code>&lt;title&gt;</code> dan tag semantik) agar halaman mudah ditemukan di mesin pencari Google.</div>
-<div class="glossary-entry"><b>UTF-8:</b> Standar pengodean karakter universal agar teks internasional, aksara daerah, dan emoji tampil akurat tanpa rusak.</div>
-<div class="glossary-entry"><b>Viewport:</b> Area pandang layar perangkat yang diatur lewat tag meta agar tampilan web di ponsel proporsional dan tidak mengecil.</div>
-<div class="glossary-entry"><b>WCAG:</b> Pedoman standar aksesibilitas internasional oleh W3C agar website dapat diakses nyaman oleh pengguna penyandang disabilitas.</div>
+<div class="glossary-group">
+  <div class="glossary-letter">A</div>
+  <div class="glossary-entry"><b>Absolute Path:</b> Alamat tautan lengkap beserta protokolnya (misalnya <code>https://permatauimadura.com</code>) untuk merujuk ke situs eksternal.</div>
+  <div class="glossary-entry"><b>ARIA (Accessible Rich Internet Applications):</b> Atribut bantu aksesibilitas seperti <code>aria-label</code> dan <code>aria-hidden</code> agar tombol ikon dipahami oleh pembaca layar.</div>
+  <div class="glossary-entry"><b>Atribut:</b> Informasi konfigurasi tambahan berpasangan <code>nama="nilai"</code> yang ditulis di dalam tag pembuka HTML.</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">B</div>
+  <div class="glossary-entry"><b>Block Element:</b> Elemen yang selalu memulai baris baru dan mengambil lebar penuh kontainernya (seperti <code>&lt;h1&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;div&gt;</code>).</div>
+  <div class="glossary-entry"><b>Box Model:</b> Konsep empat lapisan kotak elemen di browser (<i>Content &rarr; Padding &rarr; Border &rarr; Margin</i>) yang dapat diamati lewat DevTools.</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">C</div>
+  <div class="glossary-entry"><b>Client &amp; Server:</b> Client adalah browser pengguna yang meminta halaman web (<i>request</i>), sedangkan Server adalah komputer penyimpan file yang mengirim jawaban (<i>response</i>).</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">D</div>
+  <div class="glossary-entry"><b>DOCTYPE (Document Type Declaration):</b> Deklarasi <code>&lt;!DOCTYPE html&gt;</code> di baris pertama untuk mengaktifkan Standards Mode HTML5 dan mencegah Quirks Mode.</div>
+  <div class="glossary-entry"><b>DOM (Document Object Model):</b> Representasi pohon hierarki hubungan antarelemen HTML di memori browser (<i>Parent</i>, <i>Child</i>, dan <i>Sibling</i>).</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">E</div>
+  <div class="glossary-entry"><b>Elemen HTML:</b> Kesatuan utuh yang mencakup tag pembuka, atribut, isi konten, hingga tag penutup (seperti <code>&lt;p class="a"&gt;Teks&lt;/p&gt;</code>).</div>
+  <div class="glossary-entry"><b>Emmet:</b> Fitur pintasan bawaan di editor seperti VS Code untuk mengembangkan singkatan pendek (<code>!</code>, <code>ul&gt;li*3</code>) menjadi HTML lengkap.</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">F</div>
+  <div class="glossary-entry"><b>Favicon:</b> Ikon mini penanda identitas website pada bilah tab browser dan daftar markah buku.</div>
+  <div class="glossary-entry"><b>Form HTML:</b> Wadah <code>&lt;form&gt;</code> pengumpul masukan pengguna dengan pengatur tujuan <code>action</code> dan jalur pengiriman <code>method</code> (<code>GET</code>/<code>POST</code>).</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">G</div>
+  <div class="glossary-entry"><b>GET &amp; POST:</b> Dua metode pengiriman data form HTML: <code>GET</code> menempelkan kata kunci ke URL untuk pencarian, sedangkan <code>POST</code> membungkus data sensitif di dalam badan paket HTTP.</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">H</div>
+  <div class="glossary-entry"><b>HTML Entities:</b> Kode entitas berawalan <code>&amp;</code> dan berakhiran <code>;</code> (seperti <code>&amp;lt;</code>, <code>&amp;copy;</code>, <code>&amp;nbsp;</code>) untuk mencetak karakter khusus secara aman.</div>
+  <div class="glossary-entry"><b>HTML (Hypertext Markup Language):</b> Bahasa penanda standar pembentuk kerangka semantik halaman web.</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">I</div>
+  <div class="glossary-entry"><b>Inline Element:</b> Elemen yang mengalir di baris yang sama dan hanya mengambil ruang selebar isinya (seperti <code>&lt;strong&gt;</code>, <code>&lt;em&gt;</code>, <code>&lt;span&gt;</code>).</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">L</div>
+  <div class="glossary-entry"><b>Living Standard:</b> Model standar HTML5 modern oleh WHATWG yang terus diperbarui berkelanjutan tanpa dibekukan pada nomor versi kaku.</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">M</div>
+  <div class="glossary-entry"><b>Meta Tag:</b> Tag informasi balik layar di dalam <code>&lt;head&gt;</code> untuk mengatur pengodean karakter UTF-8, deskripsi SEO Google, hingga ukuran layar viewport ponsel.</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">N</div>
+  <div class="glossary-entry"><b>Nested List:</b> Daftar bersarang berupa penempatan sub-daftar <code>&lt;ul&gt;</code>/<code>&lt;ol&gt;</code> di dalam elemen induk <code>&lt;li&gt;</code>.</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">P</div>
+  <div class="glossary-entry"><b>POUR (Prinsip WCAG):</b> Empat pilar standar aksesibilitas web internasional: <i>Perceivable</i>, <i>Operable</i>, <i>Understandable</i>, dan <i>Robust</i>.</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">Q</div>
+  <div class="glossary-entry"><b>Quirks Mode:</b> Mode kecocokan browser kuno yang memicu tampilan berantakan apabila file HTML lupa menyertakan deklarasi <code>&lt;!DOCTYPE html&gt;</code>.</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">R</div>
+  <div class="glossary-entry"><b>Relative Path:</b> Alamat tautan berbasis lokasi folder file aktif (misal <code>profil.html</code>, <code>images/foto.webp</code>, atau <code>../index.html</code>).</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">S</div>
+  <div class="glossary-entry"><b>Semantic HTML:</b> Penulisan tag HTML bermakna peran jelas (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;footer&gt;</code>) bagi SEO dan disabilitas.</div>
+  <div class="glossary-entry"><b>SEO (Search Engine Optimization):</b> Praktik menata kode dan metadata (seperti <code>&lt;title&gt;</code> dan tag semantik) agar halaman mudah ditemukan di mesin pencari Google.</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">T</div>
+  <div class="glossary-entry"><b>Tag &amp; Void Element:</b> Penanda kurung siku <code>&lt;...&gt;</code> pemberi perintah pada browser; sebagian elemen seperti <code>&lt;img&gt;</code>, <code>&lt;br&gt;</code>, dan <code>&lt;hr&gt;</code> berdiri tunggal (void) tanpa tag penutup.</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">U</div>
+  <div class="glossary-entry"><b>URL (Uniform Resource Locator):</b> Alamat unik sumber daya di internet yang diketik pada bilah alamat browser, misalnya <code>https://permata.ac.id/profil.html</code>.</div>
+  <div class="glossary-entry"><b>UTF-8:</b> Standar pengodean karakter universal agar teks internasional, aksara daerah, dan emoji tampil akurat tanpa rusak.</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">V</div>
+  <div class="glossary-entry"><b>Viewport:</b> Area pandang layar perangkat yang diatur lewat tag meta agar tampilan web di ponsel proporsional dan tidak mengecil.</div>
+</div>
+<div class="glossary-group">
+  <div class="glossary-letter">W</div>
+  <div class="glossary-entry"><b>WCAG:</b> Pedoman standar aksesibilitas internasional oleh W3C agar website dapat diakses nyaman oleh pengguna penyandang disabilitas.</div>
+</div>
+
 <h2>Indeks Topik Cepat</h2>
 <div class="index-topics">
       <b>A:</b> Absolute vs Relative Path (../) (Bab 8.3) &bull; Aksesibilitas POUR &amp; ARIA (Bab 13.2–13.3) &bull; Anchor &lt;a&gt;, rel &amp; ID (Bab 8.1–8.4) &bull; Atribut Tag (Bab 4.1) &bull; Audio &lt;audio&gt; (Bab 9.3).<br>

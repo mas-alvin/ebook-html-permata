@@ -204,13 +204,13 @@ TOC_MARKERS = [
     ("lampiran-a", "LAMPIRAN Lampiran A: Referensi Cepat Tag & Atribut HTML5"),
     ("lampiran-b", "LAMPIRAN Lampiran B: Pemecahan Masalah & Error Umum HTML"),
     ("lampiran-c", "LAMPIRAN Lampiran C: Shortcut VS Code, Emmet & Referensi Resmi"),
-    ("glosarium", "GLOSARIUM & INDEKS"),
+    ("glosarium", "GLOSARIUM A–Z & INDEKS"),
 ]
 
 
 def _page_has_marker(page_text: str, key: str, marker: str) -> bool:
-    pt = page_text.replace("-", "")
-    mk = marker.replace("-", "")
+    pt = page_text.replace("-", "").replace("–", "")
+    mk = marker.replace("-", "").replace("–", "")
     if key.startswith("bab-"):
         prefix = f"BAB {key.split('-')[1]} "
         if mk.startswith(prefix):
@@ -268,7 +268,8 @@ def main():
         "html_pass1.pdf",
     )
     os.makedirs(os.path.dirname(scratch_pdf), exist_ok=True)
-    final_pdf = os.path.join(ROOT, "BUKU AJAR HTML PERMATA.pdf")
+    os.makedirs(os.path.join(ROOT, "result"), exist_ok=True)
+    final_pdf = os.path.join(ROOT, "result", "BUKU AJAR HTML PERMATA.pdf")
 
     print("Pass 1: assembling HTML & printing PDF...")
     html_path = assemble_html(None)

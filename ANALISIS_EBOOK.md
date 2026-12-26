@@ -1,6 +1,6 @@
 # Analisis & Revisi E-Book HTML Fundamental Untuk Pemula
 
-Dokumen ini merangkum hasil audit dua tahap terhadap [`BUKU AJAR HTML PERMATA.pdf`](BUKU%20AJAR%20HTML%20PERMATA.pdf): (1) pembersihan naskah awal & penyeragaman standar tipografi PERMATA, serta (2) audit mendalam dari sudut pandang **Mentor Pemula Non-IT** dan **Senior Software Engineer** terhadap urutan Daftar Isi, gaya bahasa, serta kecukupan kedalaman materi.
+Dokumen ini merangkum hasil audit dua tahap terhadap [`result/BUKU AJAR HTML PERMATA.pdf`](result/BUKU%20AJAR%20HTML%20PERMATA.pdf) (serta berkas suntingan [`result/BUKU AJAR HTML PERMATA.docx`](result/BUKU%20AJAR%20HTML%20PERMATA.docx)): (1) pembersihan naskah awal & penyeragaman standar tipografi PERMATA, serta (2) audit mendalam dari sudut pandang **Mentor Pemula Non-IT** dan **Senior Software Engineer** terhadap urutan Daftar Isi, gaya bahasa, serta kecukupan kedalaman materi.
 
 ---
 
@@ -43,5 +43,5 @@ Dokumen ini merangkum hasil audit dua tahap terhadap [`BUKU AJAR HTML PERMATA.pd
 
 - **Definisi Alinea Bervariasi Tanpa Cetak Tebal:** Seluruh definisi (`def_alinea`) ditulis sebagai kalimat naratif hangat tanpa tag `<b>`/`<strong>` dan tanpa pola pembuka kaku `"[Istilah] adalah ..."`.
 - **Blok Kode Bersih & *Syntax Highlighting*:** Menggunakan `.code-block` tanpa kartu/*border-left* dengan palet warna terang yang seragam.
-- **Aset Visual Autentik + 33 Screenshot Chrome Minimalis:** Gabungan aset asli dokumen (`assets/original/`) dan **33 tangkapan layar Chrome bertema terang klasik** (`assets/screenshots/`) serta diagram `.diagram-card` minimalis.
-- **Hasil Kompilasi Akhir:** **107 halaman A5** (`420 x 594.96 pts`), ukuran badge `BAB X` dan judul bab seragam (`15.5pt`), halaman penutup terisi penuh secara proporsional tanpa *orphan page*, serta **Daftar Isi tersinkronisasi 100%** dengan penomoran halaman aktual.
+- **Aset Visual Autentik, Ilustrasi Analogi AI, & 33 Screenshot Chrome Minimalis:** Gabungan aset asli dokumen (`assets/original/`), ilustrasi analogi bersih (`ai_html_client_server.jpg` untuk alur Client–Server Request/Response serta `ai_html_dom_pohon.jpg` untuk silsilah DOM HTML), dan **33 tangkapan layar Chrome bertema terang klasik** (`assets/screenshots/`) serta diagram `.diagram-card` minimalis.
+- **Glosarium A–Z Berhuruf Besar & Keluaran Dual Format (`result/`):** Glosarium dikelompokkan dengan huruf besar `A–W` agar mudah dipindai, dikompilasi ke `result/BUKU AJAR HTML PERMATA.pdf` berstandar A5 (`420 x 594.96 pts`) tersinkronisasi 100% bersama `result/BUKU AJAR HTML PERMATA.docx` yang siap disunting langsung di Microsoft Word.

@@ -309,6 +309,14 @@ def orig_fig(filename: str, caption: str, from_screenshots: bool = False, max_h:
 </div>\n"""
 
 
+def illus_fig(filename: str, caption: str, max_h: str = "") -> str:
+    style = f' style="max-height:{max_h}"' if max_h else ""
+    return f"""<div class="figure-block">
+  <img class="illus-img" src="../assets/illustrations/{filename}" alt="{html.escape(caption)}"{style}>
+  <div class="figure-caption">{caption}</div>
+</div>\n"""
+
+
 def ss_fig(filename: str, caption: str, max_h: str = "") -> str:
     style = f' style="max-height:{max_h}"' if max_h else ""
     return f"""<div class="figure-block">
@@ -353,3 +361,19 @@ def latihan_bab(num: int, items: list[str], mini_project: str = "") -> str:
 {lis}
 </ol>
 {mp_html}</div>\n"""
+
+
+def glossary_az(entries: list[tuple[str, str]]) -> str:
+    groups: dict[str, list[tuple[str, str]]] = {}
+    for term, desc in sorted(entries, key=lambda x: re.sub(r"[^a-zA-Z]", "", x[0]).upper()):
+        m = re.search(r"[A-Za-z]", term)
+        letter = m.group(0).upper() if m else "#"
+        groups.setdefault(letter, []).append((term, desc))
+    out = []
+    for letter in sorted(groups.keys()):
+        items = "\n".join(
+            f'  <div class="glossary-entry"><b>{term}:</b> {desc}</div>'
+            for term, desc in groups[letter]
+        )
+        out.append(f'<div class="glossary-group">\n  <div class="glossary-letter">{letter}</div>\n{items}\n</div>')
+    return "\n".join(out) + "\n"
